@@ -1,22 +1,50 @@
 /*
- * Apple Music UI for YouTube Music. Better Lyrics lyric styling is in the companion
- * RICS theme; this stylesheet never paints over its WebGPU canvas. Better Lyrics
- * Shaders owns Kawarp canvases and ambient player backgrounds.
+ * Apple Music desktop-inspired YouTube Music skin.
+ * Do not paint over Better Lyrics' WebGPU lyric canvas or the Better Lyrics
+ * Shaders Kawarp/background layers; those are styled by their own systems.
  */
 :root {
   --amui-accent: #fa395d;
-  --amui-surface-hover: rgba(255, 255, 255, 0.085);
-  --amui-outline: rgba(255, 255, 255, 0.075);
+  --amui-text: rgba(255, 255, 255, 0.96);
+  --amui-secondary: rgba(255, 255, 255, 0.62);
+  --amui-surface: rgba(255, 255, 255, 0.055);
+  --amui-surface-hover: rgba(255, 255, 255, 0.095);
+  --amui-outline: rgba(255, 255, 255, 0.09);
+  --amui-radius-sm: 10px;
   --amui-radius-md: 16px;
+  --amui-radius-lg: 22px;
   --amui-motion: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-/* Apple-like compact guide rows; leave the guide's background to YTM/shader. */
+/* Expand the narrow YTM icon rail into a readable music-app sidebar. */
+ytmusic-app-layout:not([player-fullscreened]) {
+  --ytmusic-mini-guide-width: 168px !important;
+  --ytmusic-guide-width: 168px !important;
+}
+
+ytmusic-mini-guide-renderer,
+ytmusic-mini-guide-entry-renderer {
+  width: 168px !important;
+  box-sizing: border-box !important;
+}
+
+ytmusic-mini-guide-entry-renderer {
+  min-height: 56px !important;
+  border-radius: var(--amui-radius-sm);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+ytmusic-mini-guide-entry-renderer:hover,
+ytmusic-mini-guide-entry-renderer[aria-selected="true"] {
+  background: var(--amui-surface-hover) !important;
+  border-radius: var(--amui-radius-sm) !important;
+}
+
 tp-yt-paper-item.ytmusic-guide-entry-renderer {
   min-height: 38px;
-  margin: 3px 8px;
+  margin: 3px 10px;
   padding-inline: 12px;
-  border-radius: 10px;
+  border-radius: var(--amui-radius-sm);
   transition: background-color 180ms ease, color 180ms ease;
 }
 
@@ -29,27 +57,79 @@ tp-yt-paper-item.ytmusic-guide-entry-renderer.iron-selected {
   color: var(--amui-accent) !important;
 }
 
+/* Keep Better Lyrics / shader backgrounds visible; only give the shell a divider. */
+ytmusic-app[is-guide-persistent] #guide-wrapper,
+ytmusic-app-layout[is-bauhaus-sidenav-enabled] #guide-wrapper,
+#guide-wrapper {
+  border-right: 1px solid var(--amui-outline) !important;
+}
+
+/* Header and search: fixed Apple-like proportions, without replacing shader backdrops. */
+ytmusic-nav-bar {
+  min-height: 68px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+ytmusic-nav-bar ytmusic-search-box .search-container,
+ytmusic-nav-bar ytmusic-search-box .search-box,
+ytmusic-nav-bar ytmusic-search-box input {
+  border-radius: 999px !important;
+}
+
+ytmusic-nav-bar ytmusic-search-box .search-box {
+  min-height: 42px;
+  background: rgba(255, 255, 255, 0.075) !important;
+  border: 1px solid var(--amui-outline) !important;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+ytmusic-nav-bar ytmusic-search-box:focus-within .search-box {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: color-mix(in srgb, var(--amui-accent) 68%, transparent) !important;
+}
+
 ytmusic-browse-response,
 ytmusic-search-page,
-ytmusic-library-page {
+ytmusic-library-page,
+ytmusic-playlist-page,
+ytmusic-artist-page {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-ytmusic-shelf-renderer { margin-block: 10px 24px; }
+ytmusic-shelf-renderer,
+ytmusic-carousel-shelf-renderer {
+  margin-block: 10px 30px;
+}
 
 ytmusic-shelf-renderer #title,
 ytmusic-shelf-renderer .title,
-ytmusic-two-row-item-renderer .title { letter-spacing: -0.025em; }
+ytmusic-carousel-shelf-renderer #title,
+ytmusic-two-row-item-renderer .title,
+ytmusic-responsive-list-item-renderer .title {
+  letter-spacing: -0.025em;
+}
 
+/* Album artwork: smooth Apple Music corners and subtle hover lift. */
 ytmusic-browse-response ytmusic-thumbnail-renderer,
 ytmusic-browse-response ytmusic-thumbnail-renderer img,
 ytmusic-browse-response yt-img-shadow,
 ytmusic-search-page ytmusic-thumbnail-renderer,
 ytmusic-search-page ytmusic-thumbnail-renderer img,
 ytmusic-library-page ytmusic-thumbnail-renderer,
-ytmusic-library-page ytmusic-thumbnail-renderer img {
+ytmusic-library-page ytmusic-thumbnail-renderer img,
+ytmusic-two-row-item-renderer .image-wrapper,
+ytmusic-two-row-item-renderer img.yt-img-shadow {
   border-radius: var(--amui-radius-md) !important;
+  overflow: hidden;
+}
+
+ytmusic-two-row-item-renderer .image-wrapper img {
+  transition: transform 320ms var(--amui-motion);
+}
+
+ytmusic-two-row-item-renderer:hover .image-wrapper img {
+  transform: scale(1.025);
 }
 
 ytmusic-browse-response ytmusic-two-row-item-renderer,
@@ -67,25 +147,78 @@ ytmusic-library-page ytmusic-responsive-list-item-renderer:hover {
   background-color: var(--amui-surface-hover);
 }
 
-ytmusic-nav-bar ytmusic-search-box .search-box,
-ytmusic-nav-bar ytmusic-search-box input { border-radius: 999px !important; }
-
-ytmusic-nav-bar ytmusic-search-box .search-box {
-  border: 1px solid var(--amui-outline) !important;
-  transition: border-color 180ms ease, background-color 180ms ease;
+/* Chips and selected tabs use Apple Music's restrained pink-red accent. */
+ytmusic-chip-cloud-chip-renderer a,
+ytmusic-navigation-button-renderer button {
+  border-radius: 999px !important;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-ytmusic-nav-bar ytmusic-search-box:focus-within .search-box {
-  border-color: color-mix(in srgb, var(--amui-accent) 65%, transparent) !important;
+ytmusic-chip-cloud-chip-renderer a:hover,
+ytmusic-navigation-button-renderer button:hover {
+  background: var(--amui-surface-hover) !important;
 }
 
 tp-yt-paper-tab.iron-selected { color: var(--amui-accent) !important; }
-ytmusic-player-bar #play-pause-button { border-radius: 999px; }
+
+/* Native bottom player: skin its controls/art, but leave its background to shaders. */
+ytmusic-player-bar .thumbnail-image-wrapper,
+ytmusic-player-bar .image.ytmusic-player-bar {
+  border-radius: var(--amui-radius-sm) !important;
+  overflow: hidden;
+}
+
+ytmusic-player-bar .title.ytmusic-player-bar {
+  font-weight: 650 !important;
+  letter-spacing: -0.02em;
+}
+
+ytmusic-player-bar .byline.ytmusic-player-bar,
+ytmusic-player-bar .time-info.ytmusic-player-bar {
+  color: var(--amui-secondary) !important;
+}
+
+ytmusic-player-bar yt-icon-button.ytmusic-player-bar {
+  border-radius: 999px;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+ytmusic-player-bar yt-icon-button.ytmusic-player-bar:hover {
+  background: var(--amui-surface-hover) !important;
+}
+
+/* Player artwork gets rounded corners; Better Lyrics retains control of its geometry. */
+ytmusic-player-page:not([blyrics-dfs]):not([blyrics-karaoke]) #player.ytmusic-player-page,
+ytmusic-player-page:not([blyrics-dfs]):not([blyrics-karaoke]) #song-media-window {
+  border-radius: var(--amui-radius-lg);
+  overflow: hidden;
+}
+
+/* Dialogs and menus keep a quiet translucent Apple-like surface. */
+tp-yt-iron-dropdown.ytmusic-popup-container,
+tp-yt-paper-dialog.ytmusic-popup-container,
+ytmusic-dialog {
+  border: 1px solid var(--amui-outline) !important;
+  border-radius: var(--amui-radius-lg) !important;
+}
+
+@media (max-width: 700px) {
+  ytmusic-app-layout:not([player-fullscreened]) {
+    --ytmusic-mini-guide-width: 72px !important;
+    --ytmusic-guide-width: 72px !important;
+  }
+
+  ytmusic-mini-guide-renderer,
+  ytmusic-mini-guide-entry-renderer { width: 72px !important; }
+}
 
 @media (prefers-reduced-motion: reduce) {
+  ytmusic-two-row-item-renderer .image-wrapper img,
   ytmusic-browse-response ytmusic-two-row-item-renderer,
   ytmusic-browse-response ytmusic-responsive-list-item-renderer,
   ytmusic-search-page ytmusic-responsive-list-item-renderer,
   ytmusic-library-page ytmusic-responsive-list-item-renderer,
-  ytmusic-nav-bar ytmusic-search-box .search-box { transition-duration: 0.01ms !important; }
+  ytmusic-nav-bar ytmusic-search-box .search-box {
+    transition-duration: 0.01ms !important;
+  }
 }

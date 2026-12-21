@@ -1,0 +1,11 @@
+{
+  "id": "apple-music-ui-lyrics",
+  "title": "Apple Music UI — Synced Lyrics",
+  "description": "An Apple Music-inspired Better Lyrics theme with AM-Lyrics-style word sweeps, letter lift, and soft focus fades.",
+  "creators": ["tutucucucu"],
+  "minVersion": "3.2.0.0",
+  "hasShaders": false,
+  "version": "1.0.0",
+  "tags": ["apple-music", "am-lyrics", "word-sync", "karaoke", "dark"],
+  "images": ["cover.png"]
+}
