@@ -7,12 +7,12 @@ Apple Music-inspired lyric styling for Better Lyrics with KLyrics-like word-sync
 - `style.rics` — theme stylesheet
 - `metadata.json` — Better Lyrics theme-store metadata
 - `DESCRIPTION.md` — full theme description
-- `images/preview.svg` — vector preview card
+- `images/preview.png` — 16:9 raster preview card
 
 ## Publish to the Better Lyrics theme store
 
 1. `metadata.json` is set to creator `tutucucucu`.
-2. Replace the preview card with at least one real 16:9 screenshot from Better Lyrics if required by the current validator.
+2. Replace or supplement the preview card with real 16:9 screenshots from Better Lyrics for the store listing.
 3. Push this folder to a public GitHub repository.
 4. Submit that repository using the [theme submission issue form](https://github.com/better-lyrics/themes/issues/new?template=submit-theme.yml). It appears in Browse Themes after the maintainers merge the generated PR.
 

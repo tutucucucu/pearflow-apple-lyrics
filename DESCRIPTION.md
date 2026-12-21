@@ -18,4 +18,4 @@ In Better Lyrics, open **Settings → Themes → Browse Themes** and install thi
 
 ## Preview asset
 
-`images/preview.svg` is a vector preview card for the theme. Replace it with real in-app screenshots (16:9, 1280×720 recommended) before submitting to the Better Lyrics theme store if the store validator requires raster screenshots.
+`images/preview.png` is a 16:9 raster preview card for the theme. Real in-app screenshots are recommended for the theme-store listing.
