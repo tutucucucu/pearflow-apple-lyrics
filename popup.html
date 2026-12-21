@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apple Music UI</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <div>
+          <h1>Apple Music UI</h1>
+          <p>for YouTube Music</p>
+        </div>
+      </header>
+      <label class="toggle-row" for="enabled">
+        <span><strong>Enable Apple Music UI</strong><small>Interface styling</small></span>
+        <input id="enabled" type="checkbox" role="switch" checked>
+      </label>
+      <p id="status" class="status" aria-live="polite">Ready on YouTube Music</p>
+      <p class="note">Import the included Better Lyrics theme for synced lyrics.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

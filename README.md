@@ -1,25 +1,23 @@
-# PearFlow — Apple Lyrics
+# Apple Music UI for YouTube Music
 
-Apple Music-inspired lyric styling for Better Lyrics with KLyrics-like word-synced highlighting.
+A Chrome/Chromium extension that restyles YouTube Music toward the dark Apple Music desktop layout in the supplied reference. A companion `.rics` file gives Better Lyrics a matching lyric presentation.
 
-## Files
+## Better Lyrics and shader compatibility
 
-- `style.rics` — theme stylesheet
-- `metadata.json` — Better Lyrics theme-store metadata
-- `DESCRIPTION.md` — full theme description
-- `images/preview.png` — 16:9 raster preview card
+- Better Lyrics 3.x draws lyrics on a WebGPU canvas, so ordinary page CSS cannot safely style lyric text.
+- Import `better-lyrics/apple-music.rics` in Better Lyrics **Themes → Create/Edit** for synced lyric styling.
+- The extension does not edit Better Lyrics' lyric renderer, timing, or canvas.
+- Better Lyrics Shaders owns the Kawarp canvases and ambient backgrounds; the extension leaves those layers and player-bar backgrounds alone.
+- Extension CSS uses its own `--amui-*` tokens and can be toggled from the toolbar popup.
 
-## Publish to the Better Lyrics theme store
+Reviewed references: [Better Lyrics styling guide](https://github.com/better-lyrics/better-lyrics/blob/master/STYLING.md), its current YT Music/fullscreen CSS, and [Better Lyrics Shaders](https://github.com/better-lyrics/shaders) page chrome/Kawarp implementation.
 
-1. `metadata.json` is set to creator `tutucucucu`.
-2. Replace or supplement the preview card with real 16:9 screenshots from Better Lyrics for the store listing.
-3. Push this folder to a public GitHub repository.
-4. Submit that repository using the [theme submission issue form](https://github.com/better-lyrics/themes/issues/new?template=submit-theme.yml). It appears in Browse Themes after the maintainers merge the generated PR.
+## Load unpacked
 
-Direct install from a public repository URL can be used before store approval.
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select the repository folder.
+3. Open `https://music.youtube.com` and refresh.
+4. Use the Apple Music UI toolbar popup to enable or disable the visual styling.
+5. Import `better-lyrics/apple-music.rics` in Better Lyrics for matching synced lyrics.
 
-## References
-
-- [Better Lyrics theme store](https://github.com/better-lyrics/themes)
-- [KLyrics](https://github.com/alexzhirkevich/KLyrics)
-- [am-lyrics](https://github.com/binimum/am-lyrics)
+The extension styles YouTube Music's browse shell, navigation, cards, and native controls. It deliberately avoids fighting Better Lyrics' player/fullscreen layout and shader backgrounds. YouTube Music's Polymer components change over time, so verify with your installed extension versions.

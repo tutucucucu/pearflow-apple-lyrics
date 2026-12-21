@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Apple Music UI for YouTube Music",
+  "version": "0.1.0",
+  "description": "An Apple Music-inspired YouTube Music interface with a companion Better Lyrics theme.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://music.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Apple Music UI for YouTube Music",
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["styles/apple-music-ui.css"],
+      "matches": ["https://music.youtube.com/*"]
+    }
+  ]
+}
