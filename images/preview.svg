@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">PearFlow Apple Lyrics theme preview</title>
+  <desc id="desc">Dark Apple Music-inspired lyrics preview with one highlighted karaoke line.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#33202c"/><stop offset=".48" stop-color="#17191f"/><stop offset="1" stop-color="#101216"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".18" cy=".2" r=".8">
+      <stop stop-color="#fa395d" stop-opacity=".28"/><stop offset="1" stop-color="#fa395d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="28"/></filter>
+  </defs>
+  <rect width="1280" height="720" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="720" rx="28" fill="url(#glow)"/>
+  <circle cx="1040" cy="160" r="200" fill="#fa395d" opacity=".1" filter="url(#shadow)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif">
+    <text x="64" y="78" fill="#fff" opacity=".55" font-size="18" font-weight="600" letter-spacing="3">PEARFLOW  /  APPLE LYRICS</text>
+    <rect x="64" y="125" width="300" height="300" rx="26" fill="#653b48"/>
+    <rect x="64" y="125" width="300" height="300" rx="26" fill="url(#glow)"/>
+    <circle cx="214" cy="275" r="88" fill="#f7c8bb" opacity=".82"/>
+    <path d="M214 192c-18-38 13-63 47-69-1 35-19 58-47 69Z" fill="#a7b69a"/>
+    <path d="M151 280c0-40 28-68 63-68s63 28 63 68c0 53-27 88-63 88s-63-35-63-88Z" fill="#f6d8c9"/>
+    <text x="64" y="477" fill="#fff" font-size="30" font-weight="650">Golden Hour</text>
+    <text x="64" y="512" fill="#fff" opacity=".55" font-size="21">Kacey Musgraves</text>
+    <rect x="64" y="552" width="300" height="4" rx="2" fill="#fff" opacity=".22"/>
+    <rect x="64" y="552" width="121" height="4" rx="2" fill="#fa395d"/>
+    <text x="64" y="582" fill="#fff" opacity=".45" font-size="13">1:42</text>
+    <text x="364" y="252" fill="#fff" opacity=".27" font-size="34" font-weight="600">You make it feel like</text>
+    <text x="364" y="312" fill="#fff" opacity=".45" font-size="34" font-weight="600">the summer breeze</text>
+    <text x="364" y="383" fill="#fff" font-size="48" font-weight="700" letter-spacing="-1.5">You make me feel</text>
+    <text x="364" y="440" fill="#fa395d" font-size="48" font-weight="700" letter-spacing="-1.5">like I'm living a</text>
+    <text x="364" y="497" fill="#fff" font-size="48" font-weight="700" letter-spacing="-1.5">teenage dream</text>
+    <text x="364" y="563" fill="#fff" opacity=".3" font-size="34" font-weight="600">The way you do tonight</text>
+    <text x="364" y="620" fill="#fff" opacity=".18" font-size="34" font-weight="600">I can't help but smile</text>
+    <rect x="1050" y="56" width="166" height="42" rx="21" fill="#fff" opacity=".09" stroke="#fff" stroke-opacity=".12"/>
+    <circle cx="1076" cy="77" r="6" fill="#fa395d"/>
+    <text x="1093" y="83" fill="#fff" opacity=".78" font-size="15" font-weight="600">WORD SYNC</text>
+  </g>
+</svg>

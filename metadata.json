@@ -1,0 +1,11 @@
+{
+  "id": "pearflow-apple-lyrics",
+  "title": "PearFlow — Apple Lyrics",
+  "description": "Apple Music-inspired lyrics for Better Lyrics: airy SF-style typography, softly faded lines, and KLyrics-like word-by-word karaoke highlighting.",
+  "creators": ["tutucucucu"],
+  "minVersion": "2.3.3",
+  "hasShaders": false,
+  "version": "1.0.0",
+  "tags": ["apple-music", "lyrics", "karaoke", "minimal", "dark"],
+  "images": ["preview.svg"]
+}
